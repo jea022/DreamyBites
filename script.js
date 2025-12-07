@@ -117,4 +117,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // apply defaults on load
     onConfigChange(defaultConfig);
   }
+
+  // Ensure sticky navbar doesn't cover content: set top padding equal to navbar height
+  const navbar = document.getElementById('navbar');
+  const mainWrapper = document.querySelector('.main-wrapper');
+  function updateContentTopPadding(){
+    if(navbar && mainWrapper){
+      const h = navbar.offsetHeight;
+      mainWrapper.style.paddingTop = h + 'px';
+    }
+  }
+  updateContentTopPadding();
+  window.addEventListener('resize', updateContentTopPadding);
 });
