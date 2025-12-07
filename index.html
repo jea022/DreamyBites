@@ -204,6 +204,33 @@
       width: 100%;
     }
 
+    /* screen-reader only helper */
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Hamburger button - hidden on desktop */
+    .hamburger{
+      display:none;
+      background:none;
+      border:0;
+      padding:8px;
+      cursor:pointer;
+    }
+    .hamburger .bar{display:block;width:22px;height:2px;background:var(--primary-color);margin:4px 0;border-radius:2px;transition:all .25s}
+
+    /* When navbar has .open, show mobile nav */
+    #navbar.open .nav-links{
+      display:flex !important;
+      flex-direction:column;
+      position:absolute;
+      top:100%;
+      right:0;
+      left:0;
+      background:var(--secondary-surface);
+      padding:12px 16px 24px;
+      gap:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+
     /* Sticky header so navigation stays visible while scrolling */
     #navbar {
       position: -webkit-sticky; /* Safari */
@@ -251,6 +278,9 @@
       .product-card{border-radius:16px}
       .product-body{padding:16px}
       #nosotros, #contacto{padding:48px 16px}
+      /* show hamburger only on small screens and hide desktop nav layout */
+      .hamburger{display:inline-flex}
+      .nav-links{display:none !important}
     }
   </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -259,13 +289,20 @@
  <body>
   <div class="main-wrapper" id="app"><!-- Navigation -->
    <nav id="navbar">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; position:relative;">
   <div style="display: flex; align-items: center; gap: 12px;">
    <!-- Replaced inline SVG with logo image file -->
    <img src="assets/logoDreamy.jpg" alt="Dreamy Bites logo" class="logo-img" />
    <span style="font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 600; color: #78A0D9;">Dreamy Bites</span>
   </div>
-     <div style="display: flex; gap: 32px; align-items: center;"><a href="#inicio" class="nav-link" style="text-decoration: none; font-weight: 500;">Inicio</a> <a href="#menu" class="nav-link" style="text-decoration: none; font-weight: 500;">Menú</a> <a href="#nosotros" class="nav-link" style="text-decoration: none; font-weight: 500;">Nosotros</a> <a href="#contacto" class="nav-link" style="text-decoration: none; font-weight: 500;">Contacto</a>
+     <!-- Hamburger (mobile only) -->
+     <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
+       <span class="sr-only">Abrir menú</span>
+       <span class="bar" aria-hidden="true"></span>
+       <span class="bar" aria-hidden="true"></span>
+       <span class="bar" aria-hidden="true"></span>
+     </button>
+     <div id="navLinks" class="nav-links" style="display: flex; gap: 32px; align-items: center;"><a href="#inicio" class="nav-link" style="text-decoration: none; font-weight: 500;">Inicio</a> <a href="#menu" class="nav-link" style="text-decoration: none; font-weight: 500;">Menú</a> <a href="#nosotros" class="nav-link" style="text-decoration: none; font-weight: 500;">Nosotros</a> <a href="#contacto" class="nav-link" style="text-decoration: none; font-weight: 500;">Contacto</a>
      </div>
     </div>
    </nav><!-- Hero Section -->

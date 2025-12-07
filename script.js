@@ -130,3 +130,29 @@ document.addEventListener('DOMContentLoaded', () => {
   updateContentTopPadding();
   window.addEventListener('resize', updateContentTopPadding);
 });
+
+// Mobile hamburger toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.getElementById('hamburger');
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.getElementById('navLinks');
+  if(hamburger && navbar && navLinks){
+    hamburger.addEventListener('click', () => {
+      const isOpen = navbar.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      // when opening, focus first link for accessibility
+      if(isOpen){
+        const firstLink = navLinks.querySelector('a');
+        if(firstLink) firstLink.focus();
+      }
+    });
+
+    // close menu when a link is clicked (mobile)
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if(navbar.classList.contains('open')){
+        navbar.classList.remove('open');
+        hamburger.setAttribute('aria-expanded','false');
+      }
+    }));
+  }
+});
