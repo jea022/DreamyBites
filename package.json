@@ -1,0 +1,10 @@
+{
+  "name": "dreamy-bites-portfolio",
+  "version": "1.0.0",
+  "description": "Sitio web / portafolio para Dreamy Bites",
+  "scripts": {
+    "start": "npx http-server . -p 5173 -c-1"
+  },
+  "author": "",
+  "license": "MIT"
+}
