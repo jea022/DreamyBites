@@ -68,8 +68,8 @@
 
     /* Logo image styles */
     .logo-img{
-      width:50px;
-      height:50px;
+      width:40px;
+      height:40px;
       object-fit:contain;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
       border-radius:8px;
@@ -212,25 +212,46 @@
       display:none;
       background:none;
       border:0;
-      padding:8px;
+      padding:0;
       cursor:pointer;
       z-index:1200;
       position:relative;
+      width:40px;
+      height:40px;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
     }
-    .hamburger .bar{display:block;width:22px;height:2px;background:var(--primary-color,#78A0D9);margin:4px 0;border-radius:2px;transition:all .25s}
+    .hamburger .bar{
+      display:block;
+      width:24px;
+      height:2.5px;
+      background:#78A0D9;
+      margin:3.5px 0;
+      border-radius:3px;
+      transition:all 0.3s ease;
+    }
+    .hamburger.active .bar:nth-child(1) {
+      transform:rotate(45deg) translate(8px, 8px);
+    }
+    .hamburger.active .bar:nth-child(2) {
+      opacity:0;
+    }
+    .hamburger.active .bar:nth-child(3) {
+      transform:rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* Default nav-links styles for desktop */
+    .nav-links{
+      display:flex;
+      gap:32px;
+      align-items:center;
+    }
 
     /* When navbar has .open, show mobile nav */
     #navbar.open .nav-links{
       display:flex !important;
-      flex-direction:column;
-      position:absolute;
-      top:100%;
-      right:0;
-      left:0;
-      background:var(--secondary-surface);
-      padding:12px 16px 24px;
-      gap:12px;
-      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+      transform:translateX(0) !important;
     }
 
     /* Sticky header so navigation stays visible while scrolling */
@@ -243,6 +264,7 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      line-height: 1;
     }
 
     @keyframes float {
@@ -262,16 +284,20 @@
     .testimonial-card:hover {
       transform: scale(1.02);
     }
-
+    /* Mobile adjustments for clouds */
     @media (max-width: 768px) {
       .cloud-decoration {
-        display: none;
+        opacity: 0.08;
+        transform: scale(0.7);
       }
     }
 
     /* Additional mobile adjustments */
     @media (max-width: 768px) {
-      .nav-link{font-size:15px}
+      .nav-link{font-size:15px;padding:12px 0;border-bottom:1px solid rgba(120,160,217,0.1)}
+      .mobile-logo-header{
+        display:flex !important;
+      }
       .hero-section{padding:48px 16px}
       #heroTitle{font-size:36px !important}
       #heroSubtitle{font-size:16px !important}
@@ -279,30 +305,32 @@
       .product-card{border-radius:16px}
       .product-body{padding:16px}
       #nosotros, #contacto{padding:48px 16px}
+      .nosotros-container > div:nth-child(3) {
+        flex-basis: 100%;
+        max-width: 220px;
+        margin: 0 auto;
+      }
       /* show hamburger only on small screens and hide desktop nav layout */
       .hamburger{
-        display:inline-flex !important;
-        align-items:center;
-        justify-content:center;
-        color:#78A0D9;
+        display:flex !important;
       }
       .nav-links{
-        display:none !important;
         flex-direction:column;
         position:fixed;
-        top:70px;
+        top:0;
         left:0;
-        right:0;
-        background:#DDE9F8;
-        z-index:999;
-        max-height:calc(100vh - 70px);
+        width:80%;
+        max-width:280px;
+        height:100vh;
+        background:linear-gradient(135deg, #DDE9F8 0%, #FFFFFF 100%);
+        z-index:998;
+        transform:translateX(-100%);
+        transition:transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        padding:16px 24px 24px;
+        gap:0;
+        align-items:flex-start;
+        box-shadow:4px 0 12px rgba(0,0,0,0.1);
         overflow-y:auto;
-        border-bottom:1px solid #78A0D9;
-        box-shadow:0 4px 12px rgba(0,0,0,0.1);
-        padding:16px !important;
-      }
-      #navbar.open .nav-links{
-        display:flex !important;
       }
     }
   </style>
@@ -310,14 +338,12 @@
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
  <body>
-  <div class="main-wrapper" id="app"><!-- Navigation -->
    <nav id="navbar">
-    <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; position:relative;">
-  <div style="display: flex; align-items: center; gap: 12px;">
-   <!-- Replaced inline SVG with logo image file -->
-   <img src="assets/logoDreamy.jpg" alt="Dreamy Bites logo" class="logo-img" />
-   <span style="font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 600; color: #78A0D9;">Dreamy Bites</span>
-  </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; position:relative; width: 100%;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+     <img src="assets/logoDreamy.jpg" alt="Dreamy Bites logo" class="logo-img" />
+     <span style="font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600; color: #000000;">Dreamy Bites</span>
+    </div>
      <!-- Hamburger (mobile only) -->
      <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
        <span class="sr-only">Abrir menú</span>
@@ -325,7 +351,7 @@
        <span class="bar" aria-hidden="true"></span>
        <span class="bar" aria-hidden="true"></span>
      </button>
-     <div id="navLinks" class="nav-links" style="display: flex; gap: 32px; align-items: center;"><a href="#inicio" class="nav-link" style="text-decoration: none; font-weight: 500;">Inicio</a> <a href="#menu" class="nav-link" style="text-decoration: none; font-weight: 500;">Menú</a> <a href="#nosotros" class="nav-link" style="text-decoration: none; font-weight: 500;">Nosotros</a> <a href="#contacto" class="nav-link" style="text-decoration: none; font-weight: 500;">Contacto</a>
+     <div id="navLinks" class="nav-links"><div class="mobile-logo-header" style="display: none; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(120,160,217,0.2); margin-bottom: 20px;"><img src="assets/logoDreamy.jpg" alt="Dreamy Bites logo" class="logo-img" style="width: 35px; height: 35px;" /><span style="font-family: 'Fredoka', sans-serif; font-size: 18px; font-weight: 600; color: #78A0D9;">Dreamy Bites</span></div><a href="#inicio" class="nav-link" style="text-decoration: none; font-weight: 500;">Inicio</a> <a href="#menu" class="nav-link" style="text-decoration: none; font-weight: 500;">Menú</a> <a href="#nosotros" class="nav-link" style="text-decoration: none; font-weight: 500;">Nosotros</a> <a href="#contacto" class="nav-link" style="text-decoration: none; font-weight: 500;">Contacto</a>
      </div>
     </div>
    </nav><!-- Hero Section -->
@@ -391,22 +417,22 @@
     <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
      <h2 id="aboutTitle" class="section-title" style="font-size: 42px; margin-bottom: 32px;">Sobre Nosotros</h2>
      <p id="aboutDescription" style="font-size: 18px; line-height: 1.8; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">En Dreamy Bites creamos postres artesanales con amor y dedicación. Cada bocado es un pedacito de cielo diseñado para endulzar tus momentos especiales. Usamos ingredientes de calidad y ponemos nuestro corazón en cada creación.</p>
-     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 48px;">
-      <div style="padding: 24px;">
+     <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 48px; justify-content: center;" class="nosotros-container">
+      <div style="padding: 24px; flex: 0 1 calc(50% - 16px); max-width: 220px;">
        <div style="font-size: 48px; margin-bottom: 16px;">
         🧁
        </div>
        <h3 style="font-size: 20px; margin-bottom: 8px;">Artesanal</h3>
        <p style="font-size: 14px;">Hecho con cariño</p>
       </div>
-      <div style="padding: 24px;">
+      <div style="padding: 24px; flex: 0 1 calc(50% - 16px); max-width: 220px;">
        <div style="font-size: 48px; margin-bottom: 16px;">
         ⭐
        </div>
        <h3 style="font-size: 20px; margin-bottom: 8px;">Calidad</h3>
        <p style="font-size: 14px;">Ingredientes premium</p>
       </div>
-      <div style="padding: 24px;">
+      <div style="padding: 24px; flex: 0 1 calc(50% - 16px); max-width: 220px;">
        <div style="font-size: 48px; margin-bottom: 16px;">
         💝
        </div>
@@ -659,6 +685,52 @@
         mapToEditPanelValues
       });
     }
+
+    // Hamburger menu toggle para mobile
+    document.addEventListener('DOMContentLoaded', () => {
+      const hamburger = document.getElementById('hamburger');
+      const navbar = document.getElementById('navbar');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (hamburger && navbar && navLinks) {
+        // Toggle menu on hamburger click
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = navbar.classList.toggle('open');
+          hamburger.classList.toggle('active', isOpen);
+          hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navbar.classList.remove('open');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!navbar.contains(e.target) && navbar.classList.contains('open')) {
+            navbar.classList.remove('open');
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Ensure sticky navbar doesn't cover content
+      const mainWrapper = document.querySelector('.main-wrapper');
+      function updateContentTopPadding() {
+        if (navbar && mainWrapper) {
+          const h = navbar.offsetHeight;
+          mainWrapper.style.paddingTop = h + 'px';
+        }
+      }
+      updateContentTopPadding();
+      window.addEventListener('resize', updateContentTopPadding);
+    });
   </script>
  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9aa6f7868512b6ac',t:'MTc2NTE0MTM3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

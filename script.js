@@ -100,8 +100,9 @@ function mapToEditPanelValues(config){
   ]);
 }
 
-// Smooth scroll for navigation
+// Smooth scroll for navigation & Mobile hamburger toggle & Sticky navbar
 document.addEventListener('DOMContentLoaded', () => {
+  // Smooth scroll for navigation
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e){
       e.preventDefault();
@@ -129,15 +130,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   updateContentTopPadding();
   window.addEventListener('resize', updateContentTopPadding);
-});
 
-// Mobile hamburger toggle
-document.addEventListener('DOMContentLoaded', () => {
+  // Mobile hamburger toggle
   const hamburger = document.getElementById('hamburger');
-  const navbar = document.getElementById('navbar');
   const navLinks = document.getElementById('navLinks');
   if(hamburger && navbar && navLinks){
-    hamburger.addEventListener('click', () => {
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = navbar.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       // when opening, focus first link for accessibility
@@ -154,5 +153,13 @@ document.addEventListener('DOMContentLoaded', () => {
         hamburger.setAttribute('aria-expanded','false');
       }
     }));
+
+    // close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if(!navbar.contains(e.target) && navbar.classList.contains('open')){
+        navbar.classList.remove('open');
+        hamburger.setAttribute('aria-expanded','false');
+      }
+    });
   }
 });
